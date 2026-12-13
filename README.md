@@ -323,7 +323,7 @@ Rules:
 - `_*.ts` files are private to the vertical.
 - `_*/` folders are private implementation folders.
 - Do not import from another vertical's `_` files.
-- Promote code to shared only after at least two real call sites need it.
+- Promote code to shared only after at least two real call sites need the same contract; similar syntax alone is insufficient.
 - Shared code should have a clear name and ownership.
 - Avoid vague dumping grounds like `utils`.
 - Keep tests near the code they verify.
@@ -458,6 +458,10 @@ vpr version
 The Release workflow uses `changesets/action` to create version pull requests or publish the package.
 
 Publishing assumes npm trusted publishing/OIDC. Do not add `NPM_TOKEN` unless the repository intentionally switches to token-based publishing.
+
+## Shared engineering guidance
+
+[AGENTS.md](AGENTS.md) identifies local requirements, commands, and relevant [Skills at the reviewed revision](https://github.com/blazeshomida/skills/tree/1d525076719fd70bad64fe46b310c80ab00f9024/skills). Read relevant source files directly or use a verified installed copy. No installer is required. Applicable [pinned Handbook standards](https://github.com/blazeshomida/handbook/tree/4d7eac23e1d3c2105b55efc93b594095e7638f08/standards) remain authoritative pending migration acceptance.
 
 ## License
 
