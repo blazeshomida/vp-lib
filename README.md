@@ -466,3 +466,11 @@ Publishing assumes npm trusted publishing/OIDC. Do not add `NPM_TOKEN` unless th
 ## License
 
 MIT
+
+## Toolchain compatibility
+
+The catalog, manifest and lockfile own exact versions. Update Vite+, its integrated core alias and bundled Vitest as a compatible group. Keep the Vite/Vitest overrides that select that group; blanket peer exemptions were removed after compatibility verification. No separate formatter, linter or packer is needed.
+
+The integrated checker currently includes a pinned tsrs release candidate supplied by Vite+. Retaining it preserves integrated strict checking; do not override it independently or infer that the stable TypeScript CLI replaces this internal component. Stable TypeScript is used for the project compiler.
+
+Declaration generation passes with stable TypeScript but warns that its TypeScript 7.0 generator path will be removed in a future toolchain minor. Reverify declarations and packed consumers before the next Vite+ upgrade; reconsider TypeScript 7.1 when stable rather than adding a second compiler now. Changesets remains on its maintenance line: its next major and action upgrade require a separate release-integration migration. The empty tooling changeset intentionally requests no package release.
