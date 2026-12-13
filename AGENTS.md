@@ -1,200 +1,67 @@
-# Agent Instructions
+# Agent instructions
 
-## Project Overview
+## Project and boundaries
 
-This repository is a minimal Vite+ TypeScript library template for one publishable npm package, root-owned tooling, Changesets releases, GitHub Actions, and scoped issue/PR workflows.
+A minimal Vite+ TypeScript library starter for one npm package at the repository root. Keep it thin; do not reintroduce workspace packages, playgrounds or application frameworks unless requested.
 
-Keep this template thin. Prefer small, reusable defaults over full example products.
+- `src/` owns library code and colocated tests; `src/index.ts` is the public package entry.
+- Root `vite.config.ts` owns build, test, format, lint and task composition. Keep build configuration in its pack block.
+- Keep the root package-local `#/* -> ./src/*` alias; do not add browser globals or framework assumptions.
+- `tooling/` owns shared formatting, linting, task and pattern configuration.
+- `.github/` owns CI, release, PR and issue templates; `.changeset/` owns versioning and release intent.
 
-## Handbook References
+Keep existing package exports and generated declaration contracts intentional. Use named public types and explicit runtime boundaries. Preserve private starter package status and existing metadata; publication requires an intentional project conversion and authorized release.
 
-Use Blaze's handbook as the canonical source for reusable standards unless this repository explicitly overrides them.
+## Shared guidance — migration pilot
 
-- Handbook: https://github.com/blazeshomida/handbook
-- Standards: https://github.com/blazeshomida/handbook/tree/main/standards
-- Templates: https://github.com/blazeshomida/handbook/tree/main/templates
-- TypeScript: https://github.com/blazeshomida/handbook/blob/main/standards/code/typescript.md
+Read relevant entrypoints and references from [Skills at the reviewed revision](https://github.com/blazeshomida/skills/tree/1d525076719fd70bad64fe46b310c80ab00f9024/skills). Each entrypoint is `skills/<name>/SKILL.md`. For ChatGPT and other connector-based agents, direct reading is sufficient familiarization; filesystem agents can read the same source or use verified installed copies. No installer or new dependency is required.
 
-## Repository Layout
+| Task | Relevant skills |
+| --- | --- |
+| Architecture, interfaces and naming | software-design |
+| Runtime, types and correctness | javascript, typescript, code-safety |
+| Contracts, comments and JSDoc | code-documentation |
+| Behavior changes, defects and review | testing, refactoring, debugging, code-review |
+| Tooling, dependencies and CI | project-setup, dependency-management, ci-cd |
+| Git, worktrees, review and release | git-commit, git-worktree, pull-request, release |
 
-```txt
-src/
-tooling/
-.github/
-.changeset/
-```
+Until acceptance, applicable [pinned Handbook standards](https://github.com/blazeshomida/handbook/tree/4d7eac23e1d3c2105b55efc93b594095e7638f08) remain authoritative subject to explicit local overrides. Do not silently adopt candidate commit-parser/versioning changes. If shared guidance cannot be read, follow the local essentials and disclose material gaps. Keep private resources within authorized access.
 
-## Repository Boundaries
+## Local engineering rules
 
-- The repository root is the package root.
-- `src/` owns library source and tests.
-- `vite.config.ts` owns root package build, test, format, lint, and run configuration.
-- `tooling/` owns shared Vite+ format, lint, task, and pattern config.
-- `.github/` owns CI, release, PR, and issue templates.
-- `.changeset/` owns versioning and release intent.
+- Group code into cohesive verticals, with `index.ts` public boundaries and `_`-prefixed private files/directories. Do not import another vertical's private implementation. Keep types/tests near their owner. Require at least two real callers sharing a contract and reason to change before extracting shared code; similar syntax alone is insufficient. Prefer meaningful ownership and names over dumping grounds.
+- Preserve strict TypeScript and additional checks in `tsconfig.base.json`, including `verbatimModuleSyntax` and ES2022. Do not add DOM, JSX or browser globals to the base configuration.
+- Do not use `any`, broad assertions or weakened checks to bypass type failures. Correct source types; validate/narrow boundaries. Prefer interfaces for object contracts, named public types, and explicit public signatures.
+- Preserve current Vite+, package-manager and dependency versions, including intentional compatibility settings (`resolveDepSubpath` and `clearMocks` in the package's Vite config). Review actual upstream compatibility before removing them. Do not introduce dependencies or tooling incidentally.
+- Preserve generated-file ownership and `tooling/patterns.ts` exclusions; update inputs/outputs together when adding generated files or caches. Do not edit or commit generated output unless explicitly required. Keep formatting uncached.
+- Preserve user changes, avoid unrelated work and report already-fixed or unreproduced issues. Do not expose credentials or private environment files.
 
-Do not reintroduce monorepo package or playground folders unless the task explicitly asks to convert this template into a workspace.
+## Worktree and Git workflow
 
-## File and Folder Conventions
+Use sibling worktrees at `{repo}.worktrees/{slugified-branch}` (replace branch-name slashes with hyphens). Keep the main checkout at the repository root; verify ownership and active paths before editing or changing Git state. Never nest worktrees inside the main checkout.
 
-Prefer vertical structure over horizontal structure.
+Use scoped titles `tag(scope): gitmoji title`, intent-matched bullets for substantive bodies and meaningful commits within cohesive PRs. Follow applicable pinned Handbook commit/PR rules and explicit overrides pending acceptance. Prefer rebase integration. Do not commit, push, merge, rewrite history or clean up branches/worktrees without applicable authorization. Report actual results, risks and pending checks. Keep documentation commits after implementation unless needed to guide it.
 
-Use the vertical codebase approach as the default reference: https://tkdodo.eu/blog/the-vertical-codebase
+## Commands and verification
 
-Group code by feature, domain, package concern, or workflow instead of by technical file type. Code that changes together should usually live together.
+Use existing root package scripts through `vpr` (`vp run`).
 
-Prefer this shape when the package grows beyond a tiny public entry:
+| Task | Command |
+| --- | --- |
+| Format | `vpr fmt` |
+| Lint | `vpr lint` |
+| Check | `vpr check` |
+| Test | `vpr test` |
+| Pack | `vpr pack` |
+| Development/watch | `vpr dev` |
+| Full readiness | `vpr ready` |
 
-```txt
-src/
-  greeting/
-    index.ts
-    greeting.ts
-    greeting.test.ts
-    _format.ts
-    _schema.ts
-```
+Most changes require `vpr fmt` then `vpr ready`. For package-only behavior, run `vpr test` and `vpr pack`; for formatting-only changes run `vpr fmt`. Run broader applicable checks at integration boundaries. The Ready workflow uses `vp run ready` on Node 24; preserve its existing task/cache ownership. Report exact commands and results; skipped or blocked checks are not passes.
 
-Avoid broad dumping grounds unless the package is genuinely tiny or the files are truly global:
+## Release boundaries
 
-```txt
-src/
-  utils/
-  types/
-  constants/
-  services/
-```
+Changesets remains the authoritative version calculator and changelog owner. Preserve `.changeset/config.json`, existing version/release scripts and `changesets/action` workflow. Use `vpr changeset` for applicable user-facing package changes, `vpr version` only for authorized versioning, and never invoke `vpr release` as a verification step: it runs readiness and publishes.
 
-Rules:
+Preserve the single-package release model and private starter default. Do not add a competing history-driven version calculator, release-title parser or changelog generator. Keep trusted publishing/OIDC as the intended mechanism; verify registry trust before actual publication. Do not add `NPM_TOKEN` unless the owner intentionally switches mechanisms. Existing workflow permissions/configuration are unchanged by this migration; never trigger publication merely to verify instructions.
 
-- `index.ts` is the public boundary for a vertical.
-- `_*.ts` files are private to the vertical.
-- `_*/` folders are private implementation folders.
-- Do not import from another vertical's `_` files.
-- Promote code to shared only after at least two real call sites need it.
-- Shared code should have a clear name and ownership; avoid vague names like `utils`.
-- Keep tests near the code they verify.
-- Keep types near the code that owns them unless they are part of the public API.
-
-## Worktree Convention
-
-Use sibling worktree directories for parallel branch work.
-
-Convention:
-
-```txt
-{repo}.worktrees/{slugified-branch}
-```
-
-Example:
-
-```txt
-channel/
-channel.worktrees/refactor-peer-internals
-channel.worktrees/docs-readme-updates
-```
-
-Rules:
-
-- Keep the main checkout at the repo root.
-- Keep branch worktrees in the sibling `.worktrees` directory.
-- Slugify branch names by replacing `/` with `-`.
-- Do not create nested worktrees inside the main checkout.
-- Verify the active worktree before editing, committing, rebasing, or force-pushing.
-
-## Commands
-
-Use root package scripts through `vpr`.
-
-```sh
-vpr fmt
-vpr lint
-vpr check
-vpr test
-vpr pack
-vpr dev
-vpr ready
-```
-
-Use `vpr fmt` before `vpr ready` when finalizing changes.
-
-## Working Rules
-
-- Keep changes scoped to one concern.
-- Prefer small commits over broad mixed commits.
-- Preserve the template's minimal shape.
-- Do not add framework-specific assumptions to the root package.
-- Do not add DOM, JSX, or browser globals to `tsconfig.base.json`.
-- Keep `#/*` mapped to this package's local `src/*`.
-- Do not commit generated output unless the repository explicitly requires it.
-- If a requested issue is already fixed or cannot be reproduced, report that and avoid unrelated edits.
-- Prefer vertical folders grouped by behavior over horizontal folders grouped by file type.
-
-## Package Rules
-
-The package lives at the repository root.
-
-For package changes:
-
-- keep public exports intentional
-- use named public types
-- keep runtime boundaries explicit
-- keep package build config in the root `vite.config.ts`
-- keep package tests near source files
-
-The starter package is private by default. Do not enable publishing without updating package metadata and release assumptions.
-
-## TypeScript Rules
-
-Follow the handbook TypeScript standard.
-
-Repository-specific defaults:
-
-- strict TypeScript
-- no `any`
-- no broad type assertions to bypass errors
-- prefer `interface` for object shapes unless a type alias is needed
-- validate or narrow values at boundaries
-- keep aliases package-local
-
-## Tooling Rules
-
-Vite+ owns formatting, linting, checking, testing, packing, and task orchestration.
-
-Shared task input patterns live in `tooling/patterns.ts`.
-
-When adding generated files, outputs, or cache directories, update tooling patterns and task outputs as needed.
-
-## CI and Release Rules
-
-`ready.yml` should prove the repository is healthy.
-
-`release.yml` should only handle Changesets version PRs and publishing.
-
-Use trusted publishing/OIDC by default. Do not add `NPM_TOKEN` unless the repo intentionally switches to token-based npm publishing.
-
-## Verification
-
-Use the smallest reliable check for the change:
-
-```sh
-# Most changes
-vpr fmt
-vpr ready
-
-# Package-only behavior
-vpr test
-vpr pack
-
-# Formatting-only changes
-vpr fmt
-```
-
-Report the commands run in the final response or PR notes.
-
-## Commit Guidance
-
-Follow the handbook commit standards unless this repository explicitly overrides them.
-
-- Commit standards: https://github.com/blazeshomida/handbook/tree/main/standards/workflow
-- Templates: https://github.com/blazeshomida/handbook/tree/main/templates
+Report actual checks, reviewed revision, remaining limitations and any required follow-up.
