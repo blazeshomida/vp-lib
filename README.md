@@ -461,7 +461,7 @@ Publishing assumes npm trusted publishing/OIDC. Do not add `NPM_TOKEN` unless th
 
 ## Shared engineering guidance
 
-[AGENTS.md](AGENTS.md) identifies local requirements, commands, and relevant [Skills at the reviewed revision](https://github.com/blazeshomida/skills/tree/fd5b3a903756d6b0b769b248ded59d2a6dff287a/skills). Read relevant source files directly or use a verified installed copy. No installer is required. Skills provides the approved shared reference policy; local requirements, existing automation and verification gates remain authoritative.
+[AGENTS.md](AGENTS.md) identifies local requirements, commands, and relevant [Skills at the reviewed revision](https://github.com/blazeshomida/skills/tree/802f52f43f7bf1d368e34d81d58e19c1db582c41/skills). Read relevant source files directly or use a verified installed copy. No installer is required. Skills provides the approved shared reference policy; local requirements, existing automation and verification gates remain authoritative.
 
 ## License
 
